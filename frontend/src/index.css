@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+
+  --color-lime: #f3fd4a; /* selected items, main action */
+  --color-shell: #51514f; /* the layer behind the folder */
+  --color-coal: #272e2e; /* sidebar, bars, user messages */
+  --color-coal-item: #3a4341;
+  --color-coal-line: #4b5552;
+  --color-coal-muted: #b9bfba;
+  --color-panel: #dfdfd7; /* the folder */
+  --color-card: #f0efeb;
+  --color-pill: #e9e8e3;
+  --color-line: #d3d3ca;
+  --color-ink: #1d2322;
+  --color-muted: #595e5b;
+  --color-cream: #fbf3e2;
+  --color-danger: #a83220;
+}
+
+@layer base {
+  body {
+    background: var(--color-shell);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled),
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-lime);
+  }
+}
+
+/* Cards fade out at the top and bottom of a scrolling area instead of being cut. */
+@utility fade-edges {
+  mask-image: linear-gradient(transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+
+@utility hatched {
+  background: repeating-linear-gradient(135deg, #dad9d1 0 1.5px, transparent 1.5px 6px);
+}
+
+@utility pulse-gently {
+  animation: pulse-gently 1.6s ease-in-out infinite;
+}
+@keyframes pulse-gently {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-gently {
+    animation: none;
+  }
+}
