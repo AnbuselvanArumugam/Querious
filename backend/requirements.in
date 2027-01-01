@@ -1,6 +1,6 @@
 # The packages Querious uses. After a change, run:
 #   uv pip compile requirements.in --universal --python-version 3.10 -o requirements.txt
-fastapi>=0.115.0
+fastapi>=0.170.2
 uvicorn>=0.30.0
 groq>=0.4.0
 httpx>=0.27.0
