@@ -91,6 +91,10 @@ export default function Landing() {
                 </div>
               ))}
             </section>
+            <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line py-6 text-sm text-muted">
+              <p>© 2026 Anbuselvan A</p>
+              <a href="https://github.com/AnbuselvanArumugam/Querious" target="_blank" rel="noreferrer" className="hover:text-ink hover:underline">GitHub</a>
+            </footer>
           </main>
         </Folder>
       </div>
