@@ -15,7 +15,7 @@
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "chart.js": "^4.5.1",
     "firebase": "^13.5.1",
-    "lucide-react": "^1.95.0",
+    "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
