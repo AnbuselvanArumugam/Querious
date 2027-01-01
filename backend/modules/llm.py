@@ -94,8 +94,10 @@ def complete_json(messages: list[dict], settings: Settings, quick: bool = False)
 def check(settings: Settings) -> tuple[bool, str]:
     """Ask Groq whether the key and the model work, without using any tokens."""
     try:
-        _client(settings, timeout=5).models.retrieve(settings.llm_model)
-        return True, f"{settings.llm_model} is available"
+        models = _client(settings, timeout=5).models.list().data
+        if any(model.id == settings.llm_model for model in models):
+            return True, f"{settings.llm_model} is available"
+        return False, _status_error(404, settings).message
     except AppError as error:
         return False, error.message
     except groq.APIStatusError as error:
